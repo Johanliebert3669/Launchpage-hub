@@ -1579,9 +1579,7 @@
         const copyToast = document.getElementById('copyToast');
         
         // Template data - Load from localStorage or use default
-        let templates = JSON.parse(localStorage.getItem('launchpagehub-templates')) || [
- 
-        ];
+        let templates = JSON.parse(localStorage.getItem('launchpagehub-templates')) || [];
         
         // Variables to store current order information
         let currentTemplate = null;
