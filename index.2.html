@@ -1,0 +1,2172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaunchPage Hub | Premium Website Templates</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --accent: #9b59b6;
+            --accent-hover: #8e44ad;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --text: #334155;
+            --text-light: #64748b;
+            --border: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            --header-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --bg-color: #f1f5f9;
+            --card-bg: white;
+            --footer-bg: var(--secondary);
+            --hero-gradient: linear-gradient(120deg, var(--primary) 0%, var(--primary-dark) 100%);
+            --input-bg: white;
+        }
+
+        .dark-mode {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text: #e2e8f0;
+            --text-light: #94a3b8;
+            --border: #334155;
+            --secondary: #1e293b;
+            --dark: #0f172a;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+            --header-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            --footer-bg: #0f172a;
+            --hero-gradient: linear-gradient(120deg, #6d28d9 0%, #4c1d95 100%);
+            --input-bg: #1e293b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 16px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: var(--header-shadow);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 12px;
+            color: var(--accent);
+            font-size: 28px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: 50px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+        }
+
+        .brand-text {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .brand-text span:nth-child(1) {
+            color: #3498db; /* launch - blue */
+        }
+
+        .brand-text span:nth-child(2) {
+            color: #e74c3c; /* page - red */
+        }
+
+        .brand-text span:nth-child(3) {
+            color: #f39c12; /* hub - orange */
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 28px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            font-size: 16px;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent);
+        }
+
+        nav ul li a i {
+            margin-right: 8px;
+            font-size: 18px;
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* Dark Mode Toggle */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 34px;
+            position: relative;
+            width: 60px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: white;
+            bottom: 4px;
+            content: "";
+            height: 26px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 26px;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(26px);
+        }
+
+        .slider .fas {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 14px;
+        }
+
+        .slider .fa-sun {
+            left: 8px;
+            color: #f39c12;
+        }
+
+        .slider .fa-moon {
+            right: 8px;
+            color: #f1c40f;
+        }
+
+        /* Button Styles */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            outline: none;
+        }
+
+        .btn i {
+            margin-right: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(155, 89, 182, 0.25);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-link {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-link:hover {
+            background: #2980b9;
+            transform: translateY(-2px);
+        }
+
+        /* Search Bar */
+        .search-container {
+            position: relative;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 8px 16px;
+            transition: all 0.3s;
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+        }
+
+        .search-bar input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding: 6px;
+            width: 220px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: transparent;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 4px;
+            font-size: 18px;
+        }
+
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            border-radius: 8px;
+            box-shadow: var(--card-shadow);
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 101;
+            border: 1px solid var(--border);
+        }
+
+        .search-result-item {
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--border);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .search-result-item:hover {
+            background: var(--bg-color);
+        }
+
+        .search-result-item h4 {
+            margin-bottom: 6px;
+            color: var(--text);
+            font-size: 16px;
+        }
+
+        .search-result-item p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0;
+            background: var(--hero-gradient);
+            color: white;
+            text-align: center;
+            border-radius: 16px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.15;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 70px 0 50px;
+            color: var(--text);
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 5px;
+            background: var(--accent);
+            margin: 20px auto;
+            border-radius: 3px;
+        }
+
+        /* Template Items Grid */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .template-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+        }
+
+        .template-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary) 0%, var(--primary-dark) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.2rem;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--success);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 10px rgba(39, 174, 96, 0.3);
+            z-index: 2;
+        }
+
+        .media-count {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .template-content {
+            padding: 24px;
+        }
+
+        .template-content h3 {
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .template-content p {
+            color: var(--text-light);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .template-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .template-link {
+            display: flex;
+            align-items: center;
+            background: var(--bg-color);
+            border-radius: 8px;
+            padding: 10px 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .template-link input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--text);
+            font-size: 14px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.3s;
+            margin-left: 10px;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+        }
+
+        /* Action Buttons */
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.3s, transform 0.3s;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .whatsapp-btn i {
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        .view-details-btn {
+            background: var(--primary);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: background 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .view-details-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .view-details-btn i {
+            margin-right: 10px;
+        }
+
+        /* Payment Section */
+        .payment-section {
+            background: var(--card-bg);
+            padding: 50px;
+            border-radius: 16px;
+            box-shadow: var(--card-shadow);
+            margin: 60px 0;
+            border: 1px solid var(--border);
+        }
+
+        .payment-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .payment-option {
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s;
+            background: var(--card-bg);
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .payment-option i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .payment-option h3 {
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 1.4rem;
+        }
+
+        .payment-option p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            display: none;
+            padding: 50px 0;
+        }
+
+        .admin-header {
+            background: var(--secondary);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .admin-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+
+        .admin-header p {
+            opacity: 0.9;
+        }
+
+        .upload-area {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+
+        .upload-area h3 {
+            margin-bottom: 24px;
+            color: var(--text);
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .upload-area h3 i {
+            margin-right: 12px;
+            color: var(--accent);
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Poppins', sans-serif;
+            transition: border 0.3s;
+            background-color: var(--input-bg);
+            color: var(--text);
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        /* Template Type Selection */
+        .template-type-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .template-type-btn {
+            flex: 1;
+            padding: 20px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--card-bg);
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .template-type-btn.active {
+            border-color: var(--primary);
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .template-type-btn i {
+            font-size: 2rem;
+            margin-bottom: 12px;
+            color: var(--primary);
+        }
+
+        /* Media Upload */
+        .media-upload {
+            margin-bottom: 24px;
+        }
+
+        .media-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 12px;
+        }
+
+        .media-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 120px;
+            border: 1px solid var(--border);
+        }
+
+        .media-item img, .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .media-item .remove-media {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--danger);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .media-upload-area {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            background: var(--bg-color);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 15px;
+        }
+
+        .media-upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .media-upload-area i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .media-upload-area p {
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        /* Template List in Admin Panel */
+        .template-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .template-item {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border);
+        }
+
+        .template-item h4 {
+            margin-bottom: 12px;
+            color: var(--text);
+            font-size: 1.3rem;
+        }
+
+        .template-item p {
+            color: var(--text-light);
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .modal-header h2 {
+            color: var(--text);
+            font-size: 1.8rem;
+        }
+
+        .close-modal {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        /* Order Modal */
+        .order-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1001;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Media Gallery Modal */
+        .media-gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 1002;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gallery-content {
+            width: 90%;
+            max-width: 900px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .gallery-header h3 {
+            color: var(--text);
+            font-size: 1.5rem;
+        }
+
+        .gallery-body {
+            padding: 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 8px;
+            overflow: hidden;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item img, .gallery-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .gallery-preview {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .gallery-preview.active {
+            display: block;
+        }
+
+        .gallery-preview img, .gallery-preview video {
+            max-width: 100%;
+            max-height: 400px;
+            border-radius: 8px;
+        }
+
+        .gallery-preview h4 {
+            margin-top: 15px;
+            color: var(--text);
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1003;
+            display: flex;
+            align-items: center;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast i {
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--footer-bg);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 24px;
+            font-size: 1.4rem;
+        }
+
+        .footer-section p {
+            opacity: 0.8;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+        }
+
+        .footer-section a i {
+            margin-right: 10px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            .template-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            nav ul li {
+                margin: 8px 15px;
+            }
+            
+            .auth-buttons {
+                margin-top: 15px;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .search-bar input {
+                width: 180px;
+            }
+            
+            .template-type-options {
+                flex-direction: column;
+            }
+            
+            .template-actions {
+                flex-direction: column;
+            }
+            
+            .payment-section {
+                padding: 30px;
+            }
+            
+            .upload-area {
+                padding: 30px;
+            }
+
+            .gallery-content {
+                width: 95%;
+            }
+
+            .template-link {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .copy-btn {
+                width: 100%;
+                margin-left: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .template-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .search-bar input {
+                width: 140px;
+            }
+            
+            .modal-content {
+                padding: 30px 25px;
+            }
+            
+            .payment-options {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <img src="https://scontent.fpew4-1.fna.fbcdn.net/v/t39.30808-1/556819148_800880206232496_252759088329685464_n.jpg?stp=dst-jpg_s160x160_tt6&_nc_cat=100&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=BuJXN8fL9UIQ7kNvwGxkMlo&_nc_oc=Adl9URjgviqhh8OwYMvDtpU3MxlxX-RtolkzoWcuzfyeQJWzOIbYQ1AVym0e_3kJs5I&_nc_zt=24&_nc_ht=scontent.fpew4-1.fna&_nc_gid=bqU8GouFPNLHqN27KNXNpQ&oh=00_AfckxLHYUN1iOH1gPUt_-7XcnexDa0zmJqMLFeZIMo-D7g&oe=68E5BE01" alt="LaunchPage Hub Logo" class="logo-img">
+                    <div class="brand-text">
+                        <span>Launch</span><span>Page</span><span>Hub</span>
+                    </div>
+                </a>
+                
+                <nav>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#templates"><i class="fas fa-code"></i> Templates</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+                        <li class="search-container">
+                            <div class="search-bar">
+                                <input type="text" id="searchInput" placeholder="Search templates...">
+                                <button id="searchButton"><i class="fas fa-search"></i></button>
+                            </div>
+                            <div class="search-results" id="searchResults"></div>
+                        </li>
+                        <li class="theme-switch-wrapper">
+                            <div class="theme-switch">
+                                <input type="checkbox" id="theme-checkbox">
+                                <label class="slider" for="theme-checkbox">
+                                    <i class="fas fa-sun"></i>
+                                    <i class="fas fa-moon"></i>
+                                </label>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn"><i class="fas fa-sign-in-alt"></i> Only for admin</button>
+                    <button class="btn btn-primary" id="logoutBtn" style="display: none;"><i class="fas fa-sign-out-alt"></i> Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="copyToast">
+        <i class="fas fa-check-circle"></i>
+        <span>Link copied to clipboard!</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Premium Website Templates</h1>
+                <p>Discover professionally designed website templates for all your needs. Launch your online presence with our ready-to-use templates.</p>
+                <button class="btn btn-primary"><i class="fas fa-shopping-basket"></i> Browse Templates</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Templates</h2>
+                <p>Explore our collection of professionally designed website templates</p>
+            </div>
+            
+            <div class="template-grid" id="templateContainer">
+                <!-- Template items will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section>
+        <div class="container">
+            <div class="payment-section">
+                <div class="section-title">
+                    <h2>Easy Payment Methods</h2>
+                    <p>We offer multiple secure payment options for your convenience</p>
+                </div>
+                
+                <div class="payment-options">
+                    <div class="payment-option">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h3>EasyPaisa</h3>
+                        <p>Send payment to: 0348-9865194</p>
+                    </div>
+                    
+                    <div class="payment-option">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Bank Transfer</h3>
+                        <p>Direct bank transfer available</p>
+                    </div>
+                    
+                    <div class="payment-option">
+                        <i class="fab fa-whatsapp"></i>
+                        <h3>WhatsApp Order</h3>
+                        <p>Message us directly on WhatsApp to order</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Panel -->
+    <section class="admin-panel" id="adminPanel">
+        <div class="container">
+            <div class="admin-header">
+                <h2><i class="fas fa-cogs"></i> Template Management Panel</h2>
+                <p>Welcome, Admin! You can manage your website templates here.</p>
+            </div>
+            
+            <div class="upload-area">
+                <h3><i class="fas fa-upload"></i> Add New Template</h3>
+                
+                <div class="form-group">
+                    <label for="templateTitle">Template Name</label>
+                    <input type="text" id="templateTitle" placeholder="Enter template name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="templateDescription">Template Description</label>
+                    <textarea id="templateDescription" placeholder="Enter template description"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="templatePrice">Price (Rs)</label>
+                    <input type="text" id="templatePrice" placeholder="Enter template price">
+                </div>
+                
+                <div class="form-group">
+                    <label for="templateLink">Template Link (URL)</label>
+                    <input type="text" id="templateLink" placeholder="Enter template demo URL">
+                </div>
+                
+                <div class="form-group">
+                    <label>Template Type</label>
+                    <div class="template-type-options">
+                        <div class="template-type-btn active" data-type="business">
+                            <i class="fas fa-briefcase"></i>
+                            <div>Business</div>
+                        </div>
+                        <div class="template-type-btn" data-type="portfolio">
+                            <i class="fas fa-user"></i>
+                            <div>Portfolio</div>
+                        </div>
+                        <div class="template-type-btn" data-type="ecommerce">
+                            <i class="fas fa-shopping-cart"></i>
+                            <div>E-commerce</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="templateIcon">Template Icon (Font Awesome class)</label>
+                    <input type="text" id="templateIcon" placeholder="e.g., fas fa-laptop" value="fas fa-laptop">
+                </div>
+                
+                <div class="form-group media-upload">
+                    <label>Template Media (Images & Videos)</label>
+                    <div class="media-upload-area" id="mediaUploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Click to upload multiple images and videos</p>
+                        <small>Supports JPG, PNG, GIF, MP4, WebM (Max 10 files)</small>
+                        <input type="file" id="templateMedia" accept="image/*,video/*" multiple style="display: none;">
+                    </div>
+                    <div class="media-preview" id="mediaPreview">
+                        <!-- Media previews will appear here -->
+                    </div>
+                </div>
+                
+                <button class="btn btn-primary" id="publishTemplate"><i class="fas fa-cloud-upload-alt"></i> Add Template</button>
+            </div>
+            
+            <div class="upload-area">
+                <h3><i class="fas fa-list"></i> Manage Templates</h3>
+                <p>Here you can edit or delete your templates</p>
+                
+                <div class="template-list" id="adminTemplateList">
+                    <!-- Template items will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Enter your password">
+            </div>
+            
+            <button class="btn btn-primary" id="submitLogin">Login</button>
+            <p id="loginMessage" style="color: var(--danger); margin-top: 15px; text-align: center; display: none;">Invalid credentials. Please try again.</p>
+        </div>
+    </div>
+
+    <!-- Order Modal -->
+    <div class="order-modal" id="orderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Template</h2>
+                <span class="close-order-modal">&times;</span>
+            </div>
+            
+            <div class="form-group">
+                <label for="customerName">Your Name</label>
+                <input type="text" id="customerName" placeholder="Enter your name">
+            </div>
+            
+            <div class="form-group">
+                <label for="customerEmail">Email Address</label>
+                <input type="email" id="customerEmail" placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label for="customerPhone">Phone Number</label>
+                <input type="text" id="customerPhone" placeholder="Enter your phone number">
+            </div>
+            
+            <div class="form-group">
+                <label for="templateRequirements">Custom Requirements</label>
+                <textarea id="templateRequirements" placeholder="Any specific requirements for the template?"></textarea>
+            </div>
+            
+            <button class="btn btn-primary" id="submitOrder">Confirm & Order via WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- Media Gallery Modal -->
+    <div class="media-gallery-modal" id="mediaGalleryModal">
+        <div class="gallery-content">
+            <div class="gallery-header">
+                <h3 id="galleryTitle">Template Media Gallery</h3>
+                <span class="close-gallery-modal">&times;</span>
+            </div>
+            <div class="gallery-body">
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Gallery items will be dynamically added here -->
+                </div>
+                <div class="gallery-preview" id="galleryPreview">
+                    <!-- Preview will be dynamically added here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>LaunchPage Hub</h3>
+                    <p>We provide premium website templates for all your online needs. Launch your website quickly with our professionally designed templates.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                        <li><a href="#templates"><i class="fas fa-code"></i> Templates</a></li>
+                        <li><a href="#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <ul>
+                        <li><a href="mailto:info@launchpagehub.com"><i class="fas fa-envelope"></i>info@launchpagehub.com</a></li>
+                        <li><a href="tel:+923489865194"><i class="fas fa-phone"></i> 0348-9865194</a></li>
+                        <li><a href="https://wa.me/923489865194" target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 LaunchPage Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.querySelector('.close-modal');
+        const submitLogin = document.getElementById('submitLogin');
+        const adminPanel = document.getElementById('adminPanel');
+        const loginMessage = document.getElementById('loginMessage');
+        const publishTemplateBtn = document.getElementById('publishTemplate');
+        const templateContainer = document.getElementById('templateContainer');
+        const adminTemplateList = document.getElementById('adminTemplateList');
+        const templateMedia = document.getElementById('templateMedia');
+        const mediaUploadArea = document.getElementById('mediaUploadArea');
+        const mediaPreview = document.getElementById('mediaPreview');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const searchResults = document.getElementById('searchResults');
+        const templateTypeBtns = document.querySelectorAll('.template-type-btn');
+        const orderModal = document.getElementById('orderModal');
+        const closeOrderModal = document.querySelector('.close-order-modal');
+        const submitOrder = document.getElementById('submitOrder');
+        const themeCheckbox = document.getElementById('theme-checkbox');
+        const mediaGalleryModal = document.getElementById('mediaGalleryModal');
+        const closeGalleryModal = document.querySelector('.close-gallery-modal');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const galleryPreview = document.getElementById('galleryPreview');
+        const galleryTitle = document.getElementById('galleryTitle');
+        const copyToast = document.getElementById('copyToast');
+        
+        // Template data - Load from localStorage or use default
+        let templates = JSON.parse(localStorage.getItem('launchpagehub-templates')) || [
+ 
+        ];
+        
+        // Variables to store current order information
+        let currentTemplate = null;
+        let currentPrice = null;
+        let currentMediaFiles = [];
+        
+        // Save templates to localStorage
+        function saveTemplatesToStorage() {
+            localStorage.setItem('launchpagehub-templates', JSON.stringify(templates));
+        }
+        
+        // Initialize the page
+        function initPage() {
+            renderTemplates();
+            renderAdminTemplates();
+            
+            // Check for saved theme preference
+            if (localStorage.getItem('theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+                themeCheckbox.checked = true;
+            }
+            
+            // Add event listener for media upload
+            mediaUploadArea.addEventListener('click', () => {
+                templateMedia.click();
+            });
+            
+            templateMedia.addEventListener('change', function(e) {
+                const files = e.target.files;
+                if (files.length > 10) {
+                    alert('You can only upload up to 10 files at once.');
+                    return;
+                }
+                
+                for (let i = 0; i < files.length; i++) {
+                    const file = files[i];
+                    if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
+                        currentMediaFiles.push(file);
+                        displayMediaPreview(file);
+                    } else {
+                        alert('Only image and video files are allowed.');
+                    }
+                }
+                
+                // Reset the file input to allow uploading the same files again
+                templateMedia.value = '';
+            });
+            
+            // Add event listeners for template type buttons
+            templateTypeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    templateTypeBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Add event listener for search
+            searchInput.addEventListener('input', performSearch);
+            searchButton.addEventListener('click', performSearch);
+            
+            // Close search results when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.search-container')) {
+                    searchResults.style.display = 'none';
+                }
+            });
+            
+            // Theme toggle functionality
+            themeCheckbox.addEventListener('change', function() {
+                if (this.checked) {
+                    document.body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+        }
+        
+        // Display media preview
+        function displayMediaPreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const mediaItem = document.createElement('div');
+                mediaItem.className = 'media-item';
+                
+                if (file.type.startsWith('image/')) {
+                    mediaItem.innerHTML = `
+                        <img src="${e.target.result}" alt="Preview">
+                        <button class="remove-media" data-filename="${file.name}">&times;</button>
+                    `;
+                } else if (file.type.startsWith('video/')) {
+                    mediaItem.innerHTML = `
+                        <video controls>
+                            <source src="${e.target.result}" type="${file.type}">
+                        </video>
+                        <button class="remove-media" data-filename="${file.name}">&times;</button>
+                    `;
+                }
+                
+                mediaPreview.appendChild(mediaItem);
+                
+                // Add event listener to remove button
+                const removeBtn = mediaItem.querySelector('.remove-media');
+                removeBtn.addEventListener('click', function() {
+                    const filename = this.getAttribute('data-filename');
+                    currentMediaFiles = currentMediaFiles.filter(f => f.name !== filename);
+                    mediaItem.remove();
+                });
+            };
+            reader.readAsDataURL(file);
+        }
+        
+        // Perform search
+        function performSearch() {
+            const query = searchInput.value.trim().toLowerCase();
+            
+            if (query === '') {
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            const results = templates.filter(template => 
+                template.title.toLowerCase().includes(query) || 
+                template.description.toLowerCase().includes(query)
+            );
+            
+            displaySearchResults(results);
+        }
+        
+        // Display search results
+        function displaySearchResults(results) {
+            searchResults.innerHTML = '';
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">No templates found matching your search</div>';
+            } else {
+                results.forEach(template => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <h4>${template.title}</h4>
+                        <p>${template.description}</p>
+                    `;
+                    resultItem.addEventListener('click', function() {
+                        // Scroll to templates section
+                        document.getElementById('templates').scrollIntoView({ behavior: 'smooth' });
+                        searchResults.style.display = 'none';
+                        searchInput.value = '';
+                        
+                        // Highlight the template
+                        highlightTemplate(template.id);
+                    });
+                    searchResults.appendChild(resultItem);
+                });
+            }
+            
+            searchResults.style.display = 'block';
+        }
+        
+        // Highlight a template
+        function highlightTemplate(templateId) {
+            const templateCards = document.querySelectorAll('.template-card');
+            templateCards.forEach(card => {
+                if (parseInt(card.getAttribute('data-id')) === templateId) {
+                    card.style.boxShadow = '0 0 0 3px var(--accent)';
+                    setTimeout(() => {
+                        card.style.boxShadow = 'var(--card-shadow)';
+                    }, 2000);
+                }
+            });
+        }
+        
+        // Render templates in the templates section
+        function renderTemplates() {
+            templateContainer.innerHTML = '';
+            
+            templates.forEach(template => {
+                const templateCard = document.createElement('div');
+                templateCard.className = 'template-card';
+                templateCard.setAttribute('data-id', template.id);
+                
+                // Get first image for the background
+                const firstImage = template.media.find(m => m.type === 'image');
+                const backgroundImage = firstImage ? `url('${firstImage.url}')` : '';
+                
+                templateCard.innerHTML = `
+                    <div class="template-image" style="background-image: ${backgroundImage}">
+                        ${!firstImage ? `<i class="${template.icon}"></i>` : ''}
+                        <div class="template-badge">${template.type.toUpperCase()}</div>
+                        <div class="media-count">${template.media.length} Media</div>
+                    </div>
+                    <div class="template-content">
+                        <h3>${template.title}</h3>
+                        <p>${template.description}</p>
+                        <div class="template-price">
+                            Rs ${template.price}
+                        </div>
+                        <div class="template-link">
+                            <input type="text" value="${template.link}" readonly>
+                            <button class="copy-btn" data-link="${template.link}">
+                                <i class="fas fa-copy"></i> Copy
+                            </button>
+                        </div>
+                        <button class="view-details-btn view-media-btn" data-id="${template.id}">
+                            <i class="fas fa-images"></i> View Media
+                        </button>
+                        <button class="whatsapp-btn order-btn" data-id="${template.id}" data-title="${template.title}" data-price="${template.price}">
+                            <i class="fab fa-whatsapp"></i> Order via WhatsApp
+                        </button>
+                    </div>
+                `;
+                
+                templateContainer.appendChild(templateCard);
+            });
+            
+            // Reattach event listeners to the new buttons
+            document.querySelectorAll('.order-btn').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const templateId = this.getAttribute('data-id');
+                    const templateName = this.getAttribute('data-title');
+                    const templatePrice = this.getAttribute('data-price');
+                    
+                    // Store current order information
+                    currentTemplate = templateName;
+                    currentPrice = templatePrice;
+                    
+                    // Show order modal
+                    orderModal.style.display = 'flex';
+                });
+            });
+            
+            // Reattach event listeners to view media buttons
+            document.querySelectorAll('.view-media-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const templateId = parseInt(this.getAttribute('data-id'));
+                    showMediaGallery(templateId);
+                });
+            });
+            
+            // Reattach event listeners to copy buttons
+            document.querySelectorAll('.copy-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const link = this.getAttribute('data-link');
+                    copyToClipboard(link, this);
+                });
+            });
+        }
+        
+        // Copy link to clipboard
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                // Show success feedback
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                // Show toast notification
+                showToast('Link copied to clipboard!');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Show success feedback
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                // Show toast notification
+                showToast('Link copied to clipboard!');
+                
+                // Reset button after 2 seconds
+                setTimeout(() => {
+                    button.innerHTML = '<i class="fas fa-copy"></i> Copy';
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+        
+        // Show toast notification
+        function showToast(message) {
+            copyToast.querySelector('span').textContent = message;
+            copyToast.classList.add('show');
+            
+            setTimeout(() => {
+                copyToast.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Show media gallery
+        function showMediaGallery(templateId) {
+            const template = templates.find(t => t.id === templateId);
+            if (!template) return;
+            
+            galleryTitle.textContent = `${template.title} - Media Gallery`;
+            galleryGrid.innerHTML = '';
+            galleryPreview.innerHTML = '';
+            galleryPreview.classList.remove('active');
+            
+            template.media.forEach((media, index) => {
+                const galleryItem = document.createElement('div');
+                galleryItem.className = 'gallery-item';
+                
+                if (media.type === 'image') {
+                    galleryItem.innerHTML = `<img src="${media.url}" alt="Template Image ${index + 1}">`;
+                } else if (media.type === 'video') {
+                    galleryItem.innerHTML = `<video><source src="${media.url}" type="video/mp4"></video>`;
+                }
+                
+                galleryItem.addEventListener('click', function() {
+                    showMediaPreview(media, index);
+                });
+                
+                galleryGrid.appendChild(galleryItem);
+            });
+            
+            mediaGalleryModal.style.display = 'flex';
+        }
+        
+        // Show media preview
+        function showMediaPreview(media, index) {
+            galleryPreview.classList.add('active');
+            galleryPreview.innerHTML = '';
+            
+            if (media.type === 'image') {
+                galleryPreview.innerHTML = `
+                    <img src="${media.url}" alt="Template Image ${index + 1}">
+                    <h4>Image ${index + 1}</h4>
+                `;
+            } else if (media.type === 'video') {
+                galleryPreview.innerHTML = `
+                    <video controls autoplay>
+                        <source src="${media.url}" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <h4>Video ${index + 1}</h4>
+                `;
+            }
+        }
+        
+        // Render templates in the admin panel
+        function renderAdminTemplates() {
+            adminTemplateList.innerHTML = '';
+            
+            templates.forEach(template => {
+                const templateItem = document.createElement('div');
+                templateItem.className = 'template-item';
+                templateItem.setAttribute('data-id', template.id);
+                
+                templateItem.innerHTML = `
+                    <h4>${template.title} <span style="color: ${template.type === 'business' ? '#3498db' : template.type === 'portfolio' ? '#e74c3c' : '#f39c12'};">(${template.type.toUpperCase()})</span></h4>
+                    <p>${template.description}</p>
+                    <p><strong>Price:</strong> Rs ${template.price}</p>
+                    <p><strong>Link:</strong> <a href="${template.link}" target="_blank">${template.link}</a></p>
+                    <p><strong>Media:</strong> ${template.media.length} files</p>
+                    <div class="template-actions">
+                        <button class="btn btn-primary edit-template" data-id="${template.id}">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-danger delete-template" data-id="${template.id}">
+                            <i class="fas fa-trash"></i> Delete
+                        </button>
+                    </div>
+                `;
+                
+                adminTemplateList.appendChild(templateItem);
+            });
+            
+            // Add event listeners to delete buttons
+            document.querySelectorAll('.delete-template').forEach(button => {
+                button.addEventListener('click', function() {
+                    const templateId = parseInt(this.getAttribute('data-id'));
+                    deleteTemplate(templateId);
+                });
+            });
+        }
+        
+        // Delete a template
+        function deleteTemplate(templateId) {
+            if (confirm('Are you sure you want to delete this template? This action cannot be undone.')) {
+                templates = templates.filter(template => template.id !== templateId);
+                renderTemplates();
+                renderAdminTemplates();
+                saveTemplatesToStorage(); // Save to localStorage after deletion
+                
+                // Show success message
+                alert('Template deleted successfully!');
+            }
+        }
+        
+        // Show login modal
+        loginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        // Close modal
+        closeModal.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            loginMessage.style.display = 'none';
+        });
+        
+        // Close order modal
+        closeOrderModal.addEventListener('click', () => {
+            orderModal.style.display = 'none';
+        });
+        
+        // Close gallery modal
+        closeGalleryModal.addEventListener('click', () => {
+            mediaGalleryModal.style.display = 'none';
+        });
+        
+        // Close modals when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+                loginMessage.style.display = 'none';
+            }
+            if (e.target === orderModal) {
+                orderModal.style.display = 'none';
+            }
+            if (e.target === mediaGalleryModal) {
+                mediaGalleryModal.style.display = 'none';
+            }
+        });
+        
+        // Login functionality
+        submitLogin.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'ERAM' && password === 'ERAMARISE') {
+                // Successful login
+                loginModal.style.display = 'none';
+                adminPanel.style.display = 'block';
+                loginBtn.style.display = 'none';
+                logoutBtn.style.display = 'inline-flex';
+                loginMessage.style.display = 'none';
+                
+                // Scroll to admin panel
+                adminPanel.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                // Failed login
+                loginMessage.style.display = 'block';
+            }
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', () => {
+            adminPanel.style.display = 'none';
+            logoutBtn.style.display = 'none';
+            loginBtn.style.display = 'inline-flex';
+            alert('You have been logged out successfully.');
+        });
+        
+        // Order submission functionality
+        submitOrder.addEventListener('click', () => {
+            const customerName = document.getElementById('customerName').value;
+            const customerEmail = document.getElementById('customerEmail').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const templateRequirements = document.getElementById('templateRequirements').value;
+            
+            if (customerName && customerEmail && customerPhone) {
+                // Format the WhatsApp message
+                const message = `Hello! I would like to order the "${currentTemplate}" template for Rs ${currentPrice}. 
+My details:
+Name: ${customerName}
+Email: ${customerEmail}
+Phone: ${customerPhone}
+Requirements: ${templateRequirements || 'None specified'}`;
+                const encodedMessage = encodeURIComponent(message);
+                const whatsappURL = `https://wa.me/923489865194?text=${encodedMessage}`;
+                
+                // Open WhatsApp
+                window.open(whatsappURL, '_blank');
+                
+                // Close the modal
+                orderModal.style.display = 'none';
+                
+                // Reset the form
+                document.getElementById('customerName').value = '';
+                document.getElementById('customerEmail').value = '';
+                document.getElementById('customerPhone').value = '';
+                document.getElementById('templateRequirements').value = '';
+            } else {
+                alert('Please fill in all required fields before proceeding.');
+            }
+        });
+        
+        // Template publishing functionality
+        publishTemplateBtn.addEventListener('click', () => {
+            const templateTitle = document.getElementById('templateTitle').value;
+            const templateDescription = document.getElementById('templateDescription').value;
+            const templatePriceInput = document.getElementById('templatePrice').value;
+            const templateLink = document.getElementById('templateLink').value;
+            const templateIcon = document.getElementById('templateIcon').value;
+            
+            // Get active template type
+            const activeType = document.querySelector('.template-type-btn.active').getAttribute('data-type');
+            
+            if (templateTitle && templateDescription && templatePriceInput && templateLink && templateIcon) {
+                let price = parseInt(templatePriceInput);
+                
+                if (isNaN(price)) {
+                    alert('Please enter a valid price.');
+                    return;
+                }
+                
+                // Create media data from uploaded files
+                const mediaData = [];
+                
+                // Process each uploaded file
+                const processFiles = async () => {
+                    for (const file of currentMediaFiles) {
+                        const dataUrl = await readFileAsDataURL(file);
+                        if (file.type.startsWith('image/')) {
+                            mediaData.push({ type: 'image', url: dataUrl });
+                        } else if (file.type.startsWith('video/')) {
+                            mediaData.push({ type: 'video', url: dataUrl });
+                        }
+                    }
+                    
+                    // Create a new template object
+                    const newTemplate = {
+                        id: templates.length > 0 ? Math.max(...templates.map(t => t.id)) + 1 : 1,
+                        title: templateTitle,
+                        description: templateDescription,
+                        price: price,
+                        type: activeType,
+                        icon: templateIcon,
+                        link: templateLink,
+                        media: mediaData
+                    };
+                    
+                    // Add to templates array
+                    templates.push(newTemplate);
+                    
+                    // Save to localStorage
+                    saveTemplatesToStorage();
+                    
+                    // Update the UI
+                    renderTemplates();
+                    renderAdminTemplates();
+                    
+                    // Reset the form
+                    document.getElementById('templateTitle').value = '';
+                    document.getElementById('templateDescription').value = '';
+                    document.getElementById('templatePrice').value = '';
+                    document.getElementById('templateLink').value = '';
+                    document.getElementById('templateIcon').value = 'fas fa-laptop';
+                    templateMedia.value = '';
+                    mediaPreview.innerHTML = '';
+                    currentMediaFiles = [];
+                    
+                    alert(`"${templateTitle}" has been added successfully!`);
+                };
+                
+                processFiles();
+            } else {
+                alert('Please fill in all required fields before adding.');
+            }
+        });
+        
+        // Helper function to read file as data URL
+        function readFileAsDataURL(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        // Initialize the page when it loads
+        document.addEventListener('DOMContentLoaded', initPage);
+    </script>
+</body>
+</html>
